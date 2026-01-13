@@ -1,0 +1,44 @@
+ALGORITHM sentence_counters
+VAR
+    str : STRING;
+    i ; INTEGER := 0;
+    counter_char : INTEGER := 0;
+    counter_words : INTEGER := 1;
+    vowels : INTEGER := 0;
+    vowels : ARRAY_OF CHAR := ["a", "e", "i", "u", "o"]
+BEGIN
+    // reads sentence character by character until reaching a point '.'
+    REPEAT
+        Write("Enter a character")    // "hello." i=0  "h" i = 1
+        Read(str[i])
+        i := i + 1 ;  // Increment index
+    UNTIL (str[i - 1] = ".")
+
+    // Count characters excluding the terminating point
+    FOR (var i := 0; i < str.length; i++)  DO
+        IF (str[i] != "." OR str[i] != " ") THEN
+            counter_char := counter_char + 1;
+        END_IF
+    END_FOR
+
+    Write("Number of characters: " + counter_char)
+
+    // Count words
+    FOR (var i := 0; i < str.length; i++)  DO
+        IF (str[i] == " ") THEN
+            counter_words := counter_words + 1;
+        END_IF
+    END_FOR
+
+    Write("Number of words: " + counter_words)
+
+    // Count vowels
+    FOR (var i := 0; i < str.length; i++)  DO      "Elle"
+        IF (str[i].toLowerCase() in vowels) THEN
+            counter_vowels := counter_vowels + 1;
+        END_IF
+    END_FOR
+
+    Write("Number of vowels: " + vowels)
+
+END
